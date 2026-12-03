@@ -76,3 +76,19 @@ work-notes repository.
 - Start each project with one `<codename>--roadmap.md` inside the project
   folder; it may be minimal, with only details and an overview, at first.
 - Each roadmap links to the authoritative guidance instead of embedding a copy.
+
+### Today Document Guidance
+
+- [Today Document Guidance](docs/today-document-guidance.md) is the primary,
+  authoritative definition of the daily overview; `today.md` links to it instead
+  of embedding a copy.
+- One `today.md` at the work-notes repository root is rewritten each morning
+  from the active projects; past days are kept in `daily-archive/`.
+
+### Agent Instructions Guidance
+
+- [Agent Instructions Guidance](docs/agent-instructions-guidance.md) is the
+  primary, authoritative definition of the short `CLAUDE.md` at a work-notes
+  repository root that orients an AI session.
+- It names what to read first and the workspace-specific facts, and links to the
+  guidance instead of restating it.

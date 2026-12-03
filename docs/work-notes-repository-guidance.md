@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of work-notes repository
 organization and project lifecycle. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.3.0`.
+This is guidance version `1.4.0`.
 
 A project is a piece of work being deliberately pursued toward an outcome. Its
 folder gives it an identity and keeps its working documents together. A project
@@ -43,6 +43,10 @@ starts with a roadmap, which may be minimal, and may have multiple plans.
 2-work-notes/
   .kexxer-work-notes.yaml
   README.md
+  CLAUDE.md
+  today.md
+  daily-archive/
+    today-2026-11-10.md
   projects/
     active/
       2026-11-11--glass--example-repository/
@@ -56,6 +60,21 @@ starts with a roadmap, which may be minimal, and may have multiple plans.
 The project and documents above are illustrative. A smaller project might
 contain only one plan. Keep the lifecycle directories present with `.gitkeep`
 when empty if the repository needs to track them in Git.
+
+## Daily Overview
+
+- A work-notes repository may keep one `today.md` at its root and a
+  `daily-archive/` directory of past days. They are not a project and have no
+  project folder.
+- Follow the [today document guidance](today-document-guidance.md) for their
+  format, the morning refresh, and the archive naming.
+
+## Agent Instructions
+
+- A work-notes repository may keep a short `CLAUDE.md` at its root to orient AI
+  sessions. Follow the
+  [agent instructions guidance](agent-instructions-guidance.md) for its contents
+  and versioning.
 
 ## Repository Version File
 
@@ -71,7 +90,7 @@ when empty if the repository needs to track them in Git.
   names and documents; do not add per-project metadata files.
 
 ```yaml
-repository-guidance-version: 1.3.0
+repository-guidance-version: 1.4.0
 ```
 
 ## Project Folder Names
