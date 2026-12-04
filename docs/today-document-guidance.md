@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.0.0`.
+This is guidance version `1.1.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -42,13 +42,16 @@ work stands without reading every project.
 - Add `date: YYYY-MM-DD (weekday)` below the version, recording the day the
   document is for.
 - Follow the date with these `##` sections, in this order:
-  `what happened yesterday`, `stand-up notes` (optional),
-  `suggestions for today`, `postponed`, `done today`, and `active projects`.
+  `what happened yesterday`, `stand-up topics` (optional), `stand-up notes`
+  (optional), `today relevant facts` (optional), `done today`,
+  `suggestions for today`, `blocked`, `stand-up topics for tomorrow` (optional),
+  and `active projects`.
 - Keep every bullet to one short line. Each section holds 2 to 10 bullets;
-  `done today` is empty in the morning, and `stand-up notes` may be empty or
-  omitted.
-- Start each bullet with the project's codename, such as `glass:`, except in
-  `stand-up notes`.
+  `done today` is empty in the morning, and the optional sections may be empty
+  or omitted.
+- Start each bullet with the project's codename, such as `glass:`, or with
+  `no project:` for a task that belongs to no project, such as reviewing the
+  sprint. The exceptions are `stand-up notes` and `today relevant facts`.
 - Number the items in `what happened yesterday` and `suggestions for today`. The
   numbers exist only so a person can refer to an item, such as "suggestion 2";
   they do not mean order or priority. Use bullets in the other sections.
@@ -58,14 +61,24 @@ work stands without reading every project.
 
 - `what happened yesterday` summarizes the work notes' entries for yesterday
   across all active projects, one item per outcome. It feeds the stand-up.
+- `stand-up topics` lists what to raise at today's stand-up, such as a question
+  for the team. It is filled each morning from `stand-up topics for tomorrow`.
+  An agent does not write to it.
 - `stand-up notes` holds free notes the person adds for the stand-up, such as a
   design decision or a question. An agent does not write to it.
-- `suggestions for today` lists the next unfinished actions from the plans' TODO
-  sections and roadmaps, most important first.
-- `postponed` lists suggestions that are blocked or waiting, each with its
-  reason.
+- `today relevant facts` holds only facts that change how today's work is done,
+  such as "production deployments are blocked". Keep a fact while it is true,
+  drop it when it is not, and keep durable facts in the plans. An agent may
+  write to it.
 - `done today` receives a suggestion when it is done, as a plan TODO moves to
   its Done section. Do not keep an item in both sections.
+- `suggestions for today` lists the next unfinished actions from the plans' TODO
+  sections and roadmaps, most important first.
+- `blocked` lists suggestions that cannot proceed because they are blocked or
+  waiting, each with its reason.
+- `stand-up topics for tomorrow` collects topics the person wants to raise at
+  the next stand-up as they come up during the day. An agent does not write to
+  it.
 - `active projects` lists every folder in `projects/active/` in folder order as
   `codename - repo: what it does`, one line under 80 characters. Derive the
   description from the project roadmap's overview.
@@ -78,10 +91,15 @@ work stands without reading every project.
 - Set the `date` field to today.
 - Replace `what happened yesterday` from the work notes' entries for the date
   the archived file covers. Clear `stand-up notes`, which the archive keeps.
+- Move the bullets of `stand-up topics for tomorrow` into `stand-up topics`,
+  replacing its old bullets, then empty `stand-up topics for tomorrow`. The
+  archive keeps both as they were.
 - Refresh the suggestions from the plans: drop what is done, keep what is still
   open, and add the next unfinished actions.
-- Keep each postponed item that is still blocked. Move one that is unblocked
-  back to the suggestions.
+- Keep each blocked item that is still blocked. Move one that is unblocked back
+  to the suggestions.
+- Keep each fact in `today relevant facts` that is still true, drop the rest,
+  and add new ones from the work notes and plans.
 - Empty `done today`.
 - Update `active projects` from `projects/active/`.
 
@@ -92,7 +110,7 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.0.0
+Guidance version: 1.1.0
 
 date: 2026-11-11 (wednesday)
 
@@ -101,20 +119,33 @@ date: 2026-11-11 (wednesday)
 1. glass: created the project folder and roadmap
 2. glass: chose the approach and recorded it in the plan
 
+## stand-up topics
+
+- glass: ask the team which environment verification should use
+
 ## stand-up notes
 
-- question for the team: which environment should verification use?
+- decision: verification uses the test environment
+
+## today relevant facts
+
+- production deployments are blocked until approval
+
+## done today
 
 ## suggestions for today
 
 1. glass: confirm the goal and constraints with the team
 2. glass: draft the verification plan
+3. no project: review the sprint's open tasks
 
-## postponed
+## blocked
 
 - glass: deploy the change; waiting on approval
 
-## done today
+## stand-up topics for tomorrow
+
+- glass: ask whether the deploy needs a second approver
 
 ## active projects
 
