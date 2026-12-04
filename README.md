@@ -88,7 +88,9 @@ work-notes repository.
 ### Agent Instructions Guidance
 
 - [Agent Instructions Guidance](docs/agent-instructions-guidance.md) is the
-  primary, authoritative definition of the short `CLAUDE.md` at a work-notes
-  repository root that orients an AI session.
+  primary, authoritative definition of a short, tool-neutral orientation for AI
+  sessions at a work-notes repository root.
 - It names what to read first and the workspace-specific facts, and links to the
   guidance instead of restating it.
+- Choose the instruction mechanism your tool supports; see the guidance's
+  [tool-specific options](docs/agent-instructions-guidance.md#tool-options).

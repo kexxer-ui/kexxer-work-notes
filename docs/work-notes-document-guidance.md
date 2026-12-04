@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the work-note format.
 Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.17.1`.
+This is guidance version `1.18.0`.
 
 Work notes are optional project documents maintained collaboratively by people
 and AI agents during active work. They are a concise, dated history of the
@@ -48,8 +48,9 @@ and remaining actions; work notes hold neither.
 
 ## Working With AI
 
-- Respond with very short messages during the conversation. Prefer concise
-  status updates and direct answers over long explanations.
+- Follow the
+  [conversation style](agent-instructions-guidance.md#conversation-style): one
+  short paragraph or less, with nonessential details left for follow-up.
 - When the human identifies this document as the active record for the work,
   confirm that relationship and begin maintaining the document immediately. Do
   not wait for a separate request to edit it.
@@ -99,7 +100,7 @@ and remaining actions; work notes hold neither.
 
 [Work notes guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/work-notes-document-guidance.md)
 
-Guidance version: 1.17.1
+Guidance version: 1.18.0
 
 ## 2026-11-11
 

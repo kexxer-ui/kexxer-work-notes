@@ -4,33 +4,43 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.0.0`.
+This is guidance version `1.1.0`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
 current work stands and to the guidance that defines the repository, and it
 holds only the facts and rules that belong to that one workspace. It does not
-repeat the guidance.
+repeat the guidance. The advice applies across tools and providers; the filename
+and loading mechanism depend on the tool used.
 
 ## Location and Lifecycle
 
-- Keep one file at the root of the work-notes repository, named `CLAUDE.md` for
-  Claude Code. A tool that reads another name, such as `AGENTS.md`, may use the
-  same content under that name.
+- Keep one authoritative set of shared instructions at the work-notes repository
+  root. Choose a filename supported by the workspace's tools; see
+  [tool options](#tool-options).
 - The file is not a project document: it has no project folder, roadmap, or
   plan.
-- Start AI sessions in the work-notes repository so the file is read at the
-  start of the session. A session started elsewhere may not read it.
-- A change takes effect in the next session, not the current one.
-- Keep it short. It is read into every session, so each line costs context.
-  Prefer a link to the guidance over restating a rule.
+- Start AI sessions in the work-notes repository, or explicitly provide its
+  instructions when starting elsewhere. Check that the intended file was loaded;
+  an agent working in a sibling source repository may not discover it.
+- After changing startup instructions, reload them or start a new session as the
+  tool requires. Do not assume an existing session has loaded the changes.
+- Keep it short. Loaded instructions consume context in each session. Prefer a
+  link to the guidance over restating a rule.
 - Do not put secrets, credentials, or personal data in it.
+- Keep tool-specific additions separate from the shared instructions. Avoid
+  independently maintained copies of the shared body; if copies are required,
+  synchronize them.
+- A normal Markdown link is a reference, not a guarantee that a tool loads the
+  linked file automatically. With a tool that does not discover repository
+  files, explicitly supply the orientation and relevant project documents in the
+  session.
 
 ## Document Shape
 
 - Give the file a descriptive title using a single `#` heading.
-- Link to this guidance using its authoritative Kexxer URL. Do not embed or
-  duplicate the guidance in the file.
+- Link to this guidance using its authoritative Kexxer URL. A brief reminder of
+  the conversation style is useful; do not reproduce the full guidance.
 - Add `Guidance version: <version>` below the link, recording the version the
   file was last synchronized with.
 - Before editing the file, compare its recorded version with this guidance. If
@@ -51,20 +61,38 @@ repeat the guidance.
 - Confluence is optional. Tell the agent that the owner may mirror some
   documents there, and that a document with a `Confluence:` link in its header
   has a page while one without it does not.
-- `Rules` holds standing rules that apply to every session in this repository
-  and that no guidance document already states. Keep each to one short bullet.
-  Omit the section when there are none; do not copy rules from the guidance.
+- `Rules` holds standing rules that apply to every session in this repository.
+  It may include a brief reminder of the conversation style below. Keep each to
+  one short bullet; link to full guidance rather than copying it. Omit the
+  section when there are no rules or reminders.
 - Keep personal preferences that apply to all of a person's work in their own
   user-level instructions, not in a repository file.
 
+## Conversation Style
+
+- Respond like a person in a discussion: naturally, directly, and as briefly as
+  possible.
+- Keep conversational replies to one short paragraph or less. Use more space
+  only when explicitly requested or absolutely necessary.
+- Give the next useful answer, not every related fact. It is fine to leave out
+  nonessential information and let the discussion unfold through follow-up.
+- Include what the person needs to understand the answer or make the immediate
+  decision; brevity must not make the response misleading.
+- When useful, add a short offer, such as "I also have information about x, y,
+  and z if you'd like to discuss them."
+
 ## Starting Structure
+
+Use this shared body in the chosen agent instructions file. The structure does
+not prescribe a filename or provider. Where supported, a tool-specific file can
+load it without duplicating the guidance.
 
 ```markdown
 # Work Notes
 
 [Agent instructions guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/agent-instructions-guidance.md)
 
-Guidance version: 1.0.0
+Guidance version: 1.1.0
 
 ## Start Here
 
@@ -85,5 +113,31 @@ Guidance version: 1.0.0
 
 ## Rules
 
+- Keep replies natural and as short as possible: one short paragraph or less,
+  unless more is requested or absolutely necessary.
+- Give the next useful point; leave nonessential details for follow-up and
+  briefly offer other topics when useful. Keep the answer accurate.
 - Do not edit anything under `projects/completed/`.
+```
+
+## Tool Options
+
+The products below are examples, not requirements. Use the same project
+orientation with other tools through their supported instruction mechanism.
+
+| Tool                  | Repository instructions                                                              | Official documentation                                                              |
+| --------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| OpenAI Codex          | Use `AGENTS.md`; discovery depends on the project root and working directory.        | [Custom instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
+| Anthropic Claude Code | Use `CLAUDE.md`, or `AGENTS.md` where the installed version and settings support it. | [Project instructions](https://code.claude.com/docs/en/memory)                      |
+
+For Claude Code's default `AGENTS.md` discovery, a `CLAUDE.md` or
+`CLAUDE.local.md` in the working directory or above can change which file loads.
+Check the linked documentation for the supported version and settings.
+
+One option for a shared Codex and Claude Code workspace is to keep the common
+instructions in `AGENTS.md`. When a Claude-specific file is needed, a
+`CLAUDE.md` can import that shared body using Anthropic's supported syntax:
+
+```markdown
+@AGENTS.md
 ```

@@ -1,3 +1,6 @@
+// wovozuno vscode settings version: 0.1.0
+// Settings files must be byte for byte identical across projects except for
+// spelling settings.
 {
   "[css]": {
     "editor.tabSize": 2
@@ -13,6 +16,12 @@
   },
   "[jsonc]": {
     "editor.tabSize": 2
+  },
+  "[swift]": {
+    "editor.defaultFormatter": "swiftlang.swift-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
   },
   "[typescript]": {
     "editor.tabSize": 2
