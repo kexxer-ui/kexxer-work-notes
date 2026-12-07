@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of how to mirror project
 working documents in Confluence. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.0.0`.
+This is guidance version `1.0.1`.
 
 The [repository guidance](work-notes-repository-guidance.md) defines project
 identity, lifecycle, and required documents. This guide defines their Confluence
@@ -17,6 +17,9 @@ formats remain defined by the [plan](plan-document-guidance.md),
 
 - Confluence is always optional. A project that does not use it has no
   Confluence links, lines, or pages, and nothing below applies to it.
+- Work notes are personal. Never mirror them to Confluence, and do not copy
+  their content into pages or tickets. When reviewing a project before it is
+  mirrored, check only the documents that would be published.
 - A plan may stay local until someone else needs it; mirroring one document does
   not require mirroring every document in the project.
 

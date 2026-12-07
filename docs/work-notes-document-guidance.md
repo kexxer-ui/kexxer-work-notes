@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the work-note format.
 Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.18.0`.
+This is guidance version `1.18.1`.
 
 Work notes are optional project documents maintained collaboratively by people
 and AI agents during active work. They are a concise, dated history of the
@@ -23,9 +23,9 @@ and remaining actions; work notes hold neither.
   projects.
 - Scope the notes to this project. Other projects in the same repository have
   their own folders and may keep their own work notes.
-- Work notes are a developer's and AI's history. Keep them local; they are not
-  mirrored to Confluence unless the
-  [Confluence guidance](confluence-guidance.md) is later extended to cover them.
+- Work notes are a developer's and AI's personal history. Keep them local;
+  never mirror them to Confluence or publish them elsewhere, as the
+  [Confluence guidance](confluence-guidance.md) states.
 - Move the notes with the entire project folder when the project is completed;
   preserve completed task history.
 
@@ -100,7 +100,7 @@ and remaining actions; work notes hold neither.
 
 [Work notes guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/work-notes-document-guidance.md)
 
-Guidance version: 1.18.0
+Guidance version: 1.18.1
 
 ## 2026-11-11
 
