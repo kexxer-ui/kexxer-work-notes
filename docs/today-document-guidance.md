@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.1.0`.
+This is guidance version `1.2.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -41,12 +41,12 @@ work stands without reading every project.
   merely because newer guidance exists.
 - Add `date: YYYY-MM-DD (weekday)` below the version, recording the day the
   document is for.
-- Follow the date with these `##` sections, in this order:
+- Follow the date with these `##` sections, in this order: `starting prompt`,
   `what happened yesterday`, `stand-up topics` (optional), `stand-up notes`
   (optional), `today relevant facts` (optional), `done today`,
   `suggestions for today`, `blocked`, `stand-up topics for tomorrow` (optional),
   and `active projects`.
-- Keep every bullet to one short line. Each section holds 2 to 10 bullets;
+- Keep every bullet to one short line. Each list section holds 2 to 10 bullets;
   `done today` is empty in the morning, and the optional sections may be empty
   or omitted.
 - Start each bullet with the project's codename, such as `glass:`, or with
@@ -59,6 +59,14 @@ work stands without reading every project.
 
 ## Sections
 
+- `starting prompt` holds one copyable paragraph for starting a new day's
+  discussion. Use tool-neutral wording such as "the applicable agent
+  instructions" rather than a tool-specific filename. Customize the workspace
+  directory and time zone, and allow normal paragraph wrapping. The prompt tells
+  the agent to load current guidance and active project records, refresh an
+  older daily overview, preserve same-day entries, read source repository
+  instructions before project work, and finish with a brief recap, blockers, and
+  the next useful decision or action to discuss.
 - `what happened yesterday` summarizes the work notes' entries for yesterday
   across all active projects, one item per outcome. It feeds the stand-up.
 - `stand-up topics` lists what to raise at today's stand-up, such as a question
@@ -85,10 +93,14 @@ work stands without reading every project.
 
 ## Morning Refresh
 
+- Use the workspace's local date and time zone. If `today.md` already covers
+  today, preserve today's entries and reconcile only outdated information;
+  perform the following rollover only when it covers an earlier day.
 - Copy `today.md` to `daily-archive/today-YYYY-MM-DD.md`, using the date in its
   `date` field. The file covers the previous working day, so after a weekend
   this is the last workday.
 - Set the `date` field to today.
+- Retain `starting prompt`, updating it only when startup instructions change.
 - Replace `what happened yesterday` from the work notes' entries for the date
   the archived file covers. Clear `stand-up notes`, which the archive keeps.
 - Move the bullets of `stand-up topics for tomorrow` into `stand-up topics`,
@@ -110,9 +122,23 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.1.0
+Guidance version: 1.2.0
 
 date: 2026-11-11 (wednesday)
+
+## starting prompt
+
+start in `<work-notes-directory>` and prepare for today's discussion. read
+`today.md`, the applicable agent instructions, and the current local kexxer
+guidance they reference, including the today, repository, roadmap, plan, and
+work-note guidance. review each active project's roadmap, plan facts and
+remaining actions, and recent work notes. use today's date in `<time-zone>`; if
+`today.md` covers an earlier day, archive it unchanged and refresh it according
+to the guidance, retaining this starting prompt. if it already covers today,
+preserve today's entries and reconcile only outdated information. before working
+on a source repository, read its README and applicable agent instructions.
+finish with a brief account of where we left off, today's main blockers, and the
+most useful next decision or action to discuss.
 
 ## what happened yesterday
 
