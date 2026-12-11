@@ -23,8 +23,8 @@ and remaining actions; work notes hold neither.
   projects.
 - Scope the notes to this project. Other projects in the same repository have
   their own folders and may keep their own work notes.
-- Work notes are a developer's and AI's personal history. Keep them local;
-  never mirror them to Confluence or publish them elsewhere, as the
+- Work notes are a developer's and AI's personal history. Keep them local; never
+  mirror them to Confluence or publish them elsewhere, as the
   [Confluence guidance](confluence-guidance.md) states.
 - Move the notes with the entire project folder when the project is completed;
   preserve completed task history.

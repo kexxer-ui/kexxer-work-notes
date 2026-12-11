@@ -27,6 +27,15 @@ work-notes repository.
 - An optional numeric prefix, such as `2-work-notes`, places the work-notes
   directory near the top of an alphabetically sorted workspace.
 
+### Formatting Check
+
+- Run `npm install` once in a new clone; it installs the husky pre-commit hook.
+- The hook runs `prettier --check` on staged Markdown and JSON files and blocks
+  the commit when one needs formatting; fix it with
+  `npx prettier --write <path>`.
+- Work-notes repositories may adopt the same check; see the
+  [work-notes repository guidance](docs/work-notes-repository-guidance.md#formatting-check).
+
 ### Repository Version File
 
 - A root `.kexxer-work-notes.yaml` records `repository-guidance-version`, the
@@ -63,8 +72,10 @@ work-notes repository.
 - [Plan Document Guidance](docs/plan-document-guidance.md) is the primary,
   authoritative definition of the plan format; each plan links to it instead of
   embedding a copy.
-- Plans use concise Overview, Facts, TODO, and Done sections; TODO is numbered
-  in execution order, while the other sections use bullets.
+- Plans use concise Overview, Facts, TODO, and Done sections, plus Cancelled
+  when needed; TODO is numbered in execution order, while the other sections use
+  bullets. Each TODO item has a stable three-digit id that follows it to Done or
+  Cancelled.
 - Use `<codename>--plan.md` for the only or main plan and
   `<codename>--<plan-name>--plan.md` for other plans; completed plans stay with
   their project.

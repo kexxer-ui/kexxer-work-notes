@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of work-notes repository
 organization and project lifecycle. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.5.0`.
+This is guidance version `1.5.1`.
 
 A project is a piece of work being deliberately pursued toward an outcome. Its
 folder gives it an identity and keeps its working documents together. A project
@@ -93,8 +93,27 @@ filename or configuration supported by the tools used in the workspace.
   names and documents; do not add per-project metadata files.
 
 ```yaml
-repository-guidance-version: 1.5.0
+repository-guidance-version: 1.5.1
 ```
+
+## Formatting Check
+
+- A work-notes repository may check formatting before each commit so its
+  Markdown and JSON stay consistent and easy to review.
+- Use Prettier through [husky](https://typicode.github.io/husky/) and
+  [lint-staged](https://github.com/lint-staged/lint-staged): `package.json`
+  holds a `prepare` script (`husky`), a `.husky/pre-commit` hook that runs
+  `npx lint-staged`, and a `lint-staged` entry that runs `prettier --check` on
+  staged `*.{json,md}` files.
+- The check reports a problem and blocks the commit; it does not rewrite files.
+  Fix a reported file with `npx prettier --write <path>`.
+- Only staged files are checked, so existing unformatted files do not block an
+  unrelated commit.
+- Keep `daily-archive/` and `projects/completed/` out of the check with
+  `.prettierignore` entries. Archives are kept exactly as written, and completed
+  projects are history, so moving a project there does not trigger a
+  reformatting of its documents.
+- Run `npm install` once in a new clone so `prepare` installs the hook.
 
 ## Project Folder Names
 

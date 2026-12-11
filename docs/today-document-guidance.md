@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.2.0`.
+This is guidance version `1.2.1`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -53,9 +53,17 @@ work stands without reading every project.
   `no project:` for a task that belongs to no project, such as reviewing the
   sprint. The exceptions are `stand-up notes` and `today relevant facts`.
 - Number the items in `what happened yesterday` and `suggestions for today`. The
-  numbers exist only so a person can refer to an item, such as "suggestion 2";
-  they do not mean order or priority. Use bullets in the other sections.
-- Do not refer to plan TODO numbers, which change; describe the action instead.
+  numbers exist only so a person can refer to an item; they do not mean order or
+  priority. Use bullets in the other sections.
+- Give each of those items an id in parentheses after its number, such as
+  `1. (001) glass: ...`. Ids are three digits with leading zeros, unique within
+  the document, and assigned in order as items are first written. An id stays
+  with its item when the list is reordered and when the item moves to
+  `done today` (`- (001) glass: ...`), so a person can say "001" without
+  confirming which item the shifting number means. A new item gets one more than
+  the highest id used so far today. Never reuse an id within the document.
+- Do not refer to plan TODO list numbers, which change. Cite a plan TODO by its
+  id, such as `(glass verification 004)`, or describe the action.
 
 ## Sections
 
@@ -100,6 +108,7 @@ work stands without reading every project.
   `date` field. The file covers the previous working day, so after a weekend
   this is the last workday.
 - Set the `date` field to today.
+- Restart the ids at `001` for the new day; the archive keeps yesterday's.
 - Retain `starting prompt`, updating it only when startup instructions change.
 - Replace `what happened yesterday` from the work notes' entries for the date
   the archived file covers. Clear `stand-up notes`, which the archive keeps.
@@ -122,7 +131,7 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.2.0
+Guidance version: 1.2.1
 
 date: 2026-11-11 (wednesday)
 
@@ -142,8 +151,8 @@ most useful next decision or action to discuss.
 
 ## what happened yesterday
 
-1. glass: created the project folder and roadmap
-2. glass: chose the approach and recorded it in the plan
+1. (001) glass: created the project folder and roadmap
+2. (002) glass: chose the approach and recorded it in the plan
 
 ## stand-up topics
 
@@ -161,9 +170,9 @@ most useful next decision or action to discuss.
 
 ## suggestions for today
 
-1. glass: confirm the goal and constraints with the team
-2. glass: draft the verification plan
-3. no project: review the sprint's open tasks
+1. (003) glass: confirm the goal and constraints with the team
+2. (004) glass: draft the verification plan
+3. (005) no project: review the sprint's open tasks
 
 ## blocked
 
