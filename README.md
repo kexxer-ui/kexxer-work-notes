@@ -76,9 +76,9 @@ work-notes repository.
   when needed; TODO is numbered in execution order, while the other sections use
   bullets. Each TODO item has a stable three-digit id that follows it to Done or
   Cancelled.
-- Use `<codename>--plan.md` for the only or main plan and
-  `<codename>--<plan-name>--plan.md` for other plans; completed plans stay with
-  their project.
+- Start with `<codename>--plan--01.md` even for one plan. Use `--plan--02.md`
+  and higher indexes for later stages or parallel work. Cite a TODO as
+  `glass 02 004` for Plan 02, item 004.
 
 ### Roadmaps Document Guidance
 

@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the plan format. Its
 parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.6.1`.
+This is guidance version `1.7.0`.
 
 A plan holds the execution details for focused work within a project. A project
 may have multiple plans and starts with a
@@ -16,12 +16,12 @@ history.
   [work-notes repository guidance](work-notes-repository-guidance.md).
 - A current project's plan lives at
   `projects/active/YYYY-MM-DD--<codename>--<repo-dir>/`.
-- Use `<codename>--plan.md` for the project's only plan or its main plan, even
-  when other plans exist. At most one plan per project uses this short form.
-- For other plans, use `<codename>--<plan-name>--plan.md`. Choose a short,
-  lowercase, hyphenated plan name that distinguishes its scope.
-- Use the project's lowercase, hyphenated codename in every plan filename so
-  editor tabs identify the project. The folder supplies the date and repository.
+- Name the first plan `<codename>--plan--01.md`, even if the project has only
+  one plan. Use the project's lowercase, hyphenated codename.
+- Give each additional plan the next index in the project, such as
+  `glass--plan--02.md` and `glass--plan--03.md`. Use at least two digits. Keep
+  each index for the life of the plan, even if priorities change. Never reuse an
+  index.
 - Do not create separate repository-based plan folders or plan lifecycle
   directories. Completed plans stay with the project while other work continues.
 - Before completing a plan, resolve remaining TODO items explicitly. Preserve
@@ -31,9 +31,26 @@ history.
 - When the project is completed, its plans move with the entire project folder.
   Check links to material outside the folder after the move.
 
+## Plan Indexes and Stages
+
+A project can use successive plans for stages of work. For example, Plan 01
+might prepare a database and Plan 02 might deploy a service that uses it. State
+that dependency in Plan 02. Plans can also cover parallel work, such as
+documentation and testing.
+
+The roadmap describes outcomes in phases. Each plan has a stable index
+independent of the phase numbers. A plan can span several phases, and several
+plans can support one phase.
+
+When adopting indexes, keep existing plan numbers where available. Assign the
+remaining indexes in roadmap list order. Preserve TODO ids, update links and
+references, and check incoming links from other projects before renaming files.
+Preserve historical records.
+
 ## Document Shape
 
-- Give each plan a short descriptive `#` title.
+- Include the plan index and a short description in the `#` title, for example
+  `# Plan 01: Prepare the Database`.
 - Link to this guidance using its authoritative Kexxer URL. Do not embed or
   duplicate the guidance in the plan.
 - Add `Guidance version: <version>` below the link, recording the version the
@@ -98,18 +115,19 @@ history.
   adjusting an item keeps its id. When an item is split, the original keeps its
   id and each new part gets a fresh one.
 - Put the id before any tag, such as `1. (004) [commit] ...`.
-- A full reference names the project codename, the plan name, and the id, such
-  as `glass verification 004`. Omit the plan name for the project's main plan,
-  as in `glass 004`. Refer to an item by its id, never by its list number.
+- Cite the project codename, plan index, and TODO id, as in `glass 02 004` for
+  item `004` in Plan 02. Include the index even for a single plan so the
+  reference stays clear as the project grows. Use the stable TODO id regardless
+  of the item's current list position.
 
 ## Starting Structure
 
 ```markdown
-# Plan Title
+# Plan 01: Prepare the Database
 
 [Plan guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/plan-document-guidance.md)
 
-Guidance version: 1.6.1
+Guidance version: 1.7.0
 
 Codename: Glass
 

@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.2.1`.
+This is guidance version `1.3.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -62,8 +62,8 @@ work stands without reading every project.
   `done today` (`- (001) glass: ...`), so a person can say "001" without
   confirming which item the shifting number means. A new item gets one more than
   the highest id used so far today. Never reuse an id within the document.
-- Do not refer to plan TODO list numbers, which change. Cite a plan TODO by its
-  id, such as `(glass verification 004)`, or describe the action.
+- Describe the action or cite the codename, plan index, and stable TODO id, such
+  as `(glass 02 004)`. The daily item keeps its own id.
 
 ## Sections
 
@@ -131,7 +131,7 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.2.1
+Guidance version: 1.3.0
 
 date: 2026-11-11 (wednesday)
 

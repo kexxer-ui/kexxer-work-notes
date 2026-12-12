@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the roadmap format.
 Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.6.0`.
+This is guidance version `1.7.0`.
 
 A roadmap is a map of a project's purpose, phases, and intended outcomes. Every
 project starts with one, which may be minimal at first, and a project may have
@@ -66,9 +66,12 @@ history.
 - Link to supporting plans or work notes when useful. Keep detailed execution
   checklists in one place rather than maintaining duplicate task lists.
 - When supporting plans exist, add a `Plans:` list below the repository details
-  linking each plan within the project folder. Plans follow the
-  [plan guidance](plan-document-guidance.md): use `<codename>--plan.md` for the
-  only or main plan and `<codename>--<plan-name>--plan.md` for other plans.
+  linking each plan in index order. Include each index and a short description
+  in the link text. Start with `<codename>--plan--01.md` even for a single plan.
+  See
+  [plan indexes and stages](plan-document-guidance.md#plan-indexes-and-stages).
+- Number roadmap phases independently of plans. A phase can draw on several
+  plans, and a plan can cover work across phases.
 - Keep the roadmap a glanceable map: phases and outcomes only. Put execution
   details, facts, and decisions in the plan.
 - Before completing the project, verify that its intended outcome has been
@@ -82,7 +85,7 @@ history.
 
 [Roadmap guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/roadmaps-document-guidance.md)
 
-Guidance version: 1.6.0
+Guidance version: 1.7.0
 
 Codename: Glass
 
@@ -92,8 +95,8 @@ Related repositories: another-repository
 
 Plans:
 
-- [Main plan](glass--plan.md)
-- [Verification plan](glass--verification--plan.md)
+- [Plan 01: Prepare the Database](glass--plan--01.md)
+- [Plan 02: Deploy the Service](glass--plan--02.md)
 
 ## Overview
 
@@ -121,7 +124,7 @@ A new project may start with only its details and overview:
 
 [Roadmap guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/roadmaps-document-guidance.md)
 
-Guidance version: 1.6.0
+Guidance version: 1.7.0
 
 Codename: Glass
 

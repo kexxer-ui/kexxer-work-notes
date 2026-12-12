@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of work-notes repository
 organization and project lifecycle. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.5.1`.
+This is guidance version `1.6.0`.
 
 A project is a piece of work being deliberately pursued toward an outcome. Its
 folder gives it an identity and keeps its working documents together. A project
@@ -51,8 +51,8 @@ starts with a roadmap, which may be minimal, and may have multiple plans.
     active/
       2026-11-11--glass--example-repository/
         glass--roadmap.md
-        glass--plan.md
-        glass--verification--plan.md
+        glass--plan--01.md
+        glass--plan--02.md
         glass--work-notes.md
     completed/
 ```
@@ -93,7 +93,7 @@ filename or configuration supported by the tools used in the workspace.
   names and documents; do not add per-project metadata files.
 
 ```yaml
-repository-guidance-version: 1.5.1
+repository-guidance-version: 1.6.0
 ```
 
 ## Formatting Check
@@ -148,9 +148,9 @@ repository-guidance-version: 1.5.1
 ## Project Documents
 
 - Plans follow the [plan guidance](plan-document-guidance.md). Use
-  `<codename>--plan.md` for the only or main plan and
-  `<codename>--<plan-name>--plan.md` for other plans. The codename identifies
-  the project in editor tabs; repeating its date or repository is unnecessary.
+  `<codename>--plan--01.md` for the first plan, even when it stands alone.
+  Continue with `--plan--02.md`, `--plan--03.md`, and so on. The roadmap lists
+  the indexed plans and describes their scopes.
 - Start each project with one `<codename>--roadmap.md` following the
   [roadmap guidance](roadmaps-document-guidance.md). It may be minimal, with
   only project details and an overview, until phases are planned. It shows

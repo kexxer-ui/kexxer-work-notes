@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of how to mirror project
 working documents in Confluence. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.0.1`.
+This is guidance version `1.1.0`.
 
 The [repository guidance](work-notes-repository-guidance.md) defines project
 identity, lifecycle, and required documents. This guide defines their Confluence
@@ -44,8 +44,7 @@ formats remain defined by the [plan](plan-document-guidance.md),
 - Put the codename in every document title, such as `Glass - Roadmap`, to
   distinguish documents across projects.
 - Translate each filename into its page title with the same mechanical rule:
-  `glass--deployment-1-prepare--plan.md` becomes
-  `Glass - Deployment 1 Prepare - Plan`.
+  `glass--plan--01.md` becomes `Glass - Plan - 01`. Keep the leading zero.
 - A Confluence page's title replaces the document's `#` heading, so the page
   body begins at the guidance link.
 - When a document has a Confluence page, add `Confluence: <url>` below its other
