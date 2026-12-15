@@ -52,6 +52,13 @@ work-notes repository.
 - [Confluence Guidance](docs/confluence-guidance.md) defines mirroring, naming,
   and synchronization rules.
 
+### Work Tracking Equivalents
+
+- A bug or work tracker, such as Jira, is optional. When a project uses one, any
+  commit that changes application behavior is associated with a work item.
+- [Work Tracking Guidance](docs/work-tracking-guidance.md) defines which commits
+  need one, when to settle it, and how estimates are handled.
+
 ### Marcia, Marcia, Marcia!
 
 - Every example in this repository's documents uses the codename `tropicana`, no

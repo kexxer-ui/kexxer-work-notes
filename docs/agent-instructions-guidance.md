@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.3.0`.
+This is guidance version `1.3.1`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
@@ -62,6 +62,9 @@ and loading mechanism depend on the tool used.
   documents there, and that a document with a `Confluence:` link in its header
   has a page while one without it does not. Also tell it that work notes are
   personal and are never mirrored to Confluence.
+- A bug or work tracker is optional. When the owner uses one, link to the
+  [work tracking guidance](work-tracking-guidance.md) in `Rules`, so the agent
+  settles a work item before it drafts a commit title.
 - `Rules` holds standing rules that apply to every session in this repository.
   It may include a brief reminder of the conversation style below. Keep each to
   one short bullet; link to full guidance rather than copying it. Omit the
