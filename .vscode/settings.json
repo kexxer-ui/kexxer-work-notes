@@ -1,8 +1,11 @@
-// wovozuno vscode settings version: 0.1.0
+// wovozuno vscode settings version: 0.1.1
 // Settings files must be byte for byte identical across projects except for
 // spelling settings.
 {
   "[css]": {
+    "editor.tabSize": 2
+  },
+  "[github-actions-workflow]": {
     "editor.tabSize": 2
   },
   "[html]": {

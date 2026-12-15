@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.2.1`.
+This is guidance version `1.3.0`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
@@ -66,6 +66,9 @@ and loading mechanism depend on the tool used.
   It may include a brief reminder of the conversation style below. Keep each to
   one short bullet; link to full guidance rather than copying it. Omit the
   section when there are no rules or reminders.
+- Direct agents to the plan's
+  [branch naming guidance](plan-document-guidance.md#branch-naming) before they
+  suggest or create a feature branch for a plan.
 - Consider a rule that the owner bumps release versions, not the agent. An agent
   tends to raise the version once per request, but a version belongs to a
   commit, and one commit often spans several requests.
@@ -96,7 +99,7 @@ load it without duplicating the guidance.
 
 [Agent instructions guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/agent-instructions-guidance.md)
 
-Guidance version: 1.2.1
+Guidance version: 1.3.0
 
 ## Start Here
 
@@ -121,6 +124,8 @@ Guidance version: 1.2.1
   unless more is requested or absolutely necessary.
 - Give the next useful point; leave nonessential details for follow-up and
   briefly offer other topics when useful. Keep the answer accurate.
+- Before suggesting or creating a feature branch for a plan, follow the
+  [branch naming guidance](../kexxer-work-notes/docs/plan-document-guidance.md#branch-naming).
 - Do not bump versions; the owner does, once per commit.
 - Do not edit anything under `projects/completed/`.
 ```

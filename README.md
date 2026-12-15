@@ -78,7 +78,9 @@ work-notes repository.
   Cancelled.
 - Start with `<codename>--plan--01.md` even for one plan. Use `--plan--02.md`
   and higher indexes for later stages or parallel work. Cite a TODO as
-  `glass 02 004` for Plan 02, item 004.
+  `glass 02 004` for Plan 02, item 004. See
+  [Branch Naming](docs/plan-document-guidance.md#branch-naming) for the matching
+  feature branch.
 
 ### Roadmaps Document Guidance
 

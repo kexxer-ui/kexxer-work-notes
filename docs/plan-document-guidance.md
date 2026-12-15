@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the plan format. Its
 parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.7.0`.
+This is guidance version `1.8.0`.
 
 A plan holds the execution details for focused work within a project. A project
 may have multiple plans and starts with a
@@ -46,6 +46,15 @@ When adopting indexes, keep existing plan numbers where available. Assign the
 remaining indexes in roadmap list order. Preserve TODO ids, update links and
 references, and check incoming links from other projects before renaming files.
 Preserve historical records.
+
+## Branch Naming
+
+- Use one feature branch per plan in each repository where you implement it.
+- Prefix the plan filename with `feature/` and remove the final `.md`. Keep the
+  project codename, double hyphens, and full plan index, including leading
+  zeros.
+- Before creating the branch, check its name against the plan filename. For
+  example, `glass--plan--02.md` maps to `feature/glass--plan--02`.
 
 ## Document Shape
 
@@ -127,7 +136,7 @@ Preserve historical records.
 
 [Plan guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/plan-document-guidance.md)
 
-Guidance version: 1.7.0
+Guidance version: 1.8.0
 
 Codename: Glass
 
