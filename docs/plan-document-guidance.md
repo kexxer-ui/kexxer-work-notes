@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the plan format. Its
 parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.9.0`.
+This is guidance version `1.10.0`.
 
 A plan holds the execution details for focused work within a project. A project
 may have multiple plans and starts with a
@@ -87,8 +87,11 @@ remaining indexes in roadmap list order, and preserve TODO ids.
   compliance before updating its recorded version. Do not update the version
   merely because newer guidance exists.
 - Add `Codename: <codename>` and `Primary repository: <repo-dir>` below the
-  version line, matching the project folder's identity. List related
-  repositories when relevant to the plan.
+  version line, matching the project folder's identity. A plan changes one
+  repository, the primary repository, and ends with one deployment of it. Work
+  in another repository gets its own plan. List related repositories when they
+  are not changing in this plan but change in ways that matter to it, such as
+  work that must land before or after.
 - When the project has a roadmap, add a `Roadmap:` link to
   `<codename>--roadmap.md`. The roadmap links back to the plan; keep detailed
   checklists in the plan.
