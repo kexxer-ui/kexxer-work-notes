@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of how to mirror project
 working documents in Confluence. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.1.0`.
+This is guidance version `1.2.0`.
 
 The [repository guidance](work-notes-repository-guidance.md) defines project
 identity, lifecycle, and required documents. This guide defines their Confluence
@@ -49,6 +49,9 @@ formats remain defined by the [plan](plan-document-guidance.md),
   body begins at the guidance link.
 - When a document has a Confluence page, add `Confluence: <url>` below its other
   header lines, linking that page, so the copy to compare is known.
+- Below the `Confluence:` line, add `Confluence version: <number>`, the page
+  version the local file was last synchronized with. See
+  [Local and Confluence Copies](#local-and-confluence-copies).
 - When a linked document has a Confluence page, follow the local link with a
   Confluence link, such as
   `Roadmap: [Glass roadmap](glass--roadmap.md) [Confluence](<url>)`. Omit it
@@ -65,6 +68,15 @@ formats remain defined by the [plan](plan-document-guidance.md),
   the local file first. Do not overwrite them.
 - Check for differences whenever a page is updated, and before completing a
   project, rather than assuming the copies still match.
+- Before updating a page, compare its live version number with the recorded
+  `Confluence version`. If they differ, someone edited the page: diff it and
+  bring any intended edits into the local file first. The number shows that a
+  page changed, not what changed, so the diff is still required.
+- After pushing to or pulling from a page, record its new version number in the
+  local file. A push itself raises the page's version, so record the number the
+  push returns.
+- Do not keep a separate local revision counter; Git already records local
+  history.
 - Keep document format rules, such as roadmap checkbox lines and plan TODO
   numbering, true in both copies so a page can be copied back without
   reformatting.
