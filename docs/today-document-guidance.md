@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.3.0`.
+This is guidance version `1.4.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -67,14 +67,15 @@ work stands without reading every project.
 
 ## Sections
 
-- `starting prompt` holds one copyable paragraph for starting a new day's
-  discussion. Use tool-neutral wording such as "the applicable agent
+- `starting prompt` holds one copyable prompt for starting a new day's
+  discussion, in a code block on a single line, written with proper
+  capitalization. Use tool-neutral wording such as "the applicable agent
   instructions" rather than a tool-specific filename. Customize the workspace
-  directory and time zone, and allow normal paragraph wrapping. The prompt tells
-  the agent to load current guidance and active project records, refresh an
-  older daily overview, preserve same-day entries, read source repository
-  instructions before project work, and finish with a brief recap, blockers, and
-  the next useful decision or action to discuss.
+  directory and time zone. The prompt tells the agent to load current guidance
+  and active project records, follow the conversation style in the agent
+  instructions, refresh an older daily overview, preserve same-day entries, read
+  source repository instructions before project work, and finish with a brief
+  recap, blockers, and the next useful decision or action to discuss.
 - `what happened yesterday` summarizes the work notes' entries for yesterday
   across all active projects, one item per outcome. It feeds the stand-up.
 - `stand-up topics` lists what to raise at today's stand-up, such as a question
@@ -126,28 +127,20 @@ work stands without reading every project.
 
 ## Starting Structure
 
-```markdown
+````markdown
 # today
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.3.0
+Guidance version: 1.4.0
 
 date: 2026-11-11 (wednesday)
 
 ## starting prompt
 
-start in `<work-notes-directory>` and prepare for today's discussion. read
-`today.md`, the applicable agent instructions, and the current local kexxer
-guidance they reference, including the today, repository, roadmap, plan, and
-work-note guidance. review each active project's roadmap, plan facts and
-remaining actions, and recent work notes. use today's date in `<time-zone>`; if
-`today.md` covers an earlier day, archive it unchanged and refresh it according
-to the guidance, retaining this starting prompt. if it already covers today,
-preserve today's entries and reconcile only outdated information. before working
-on a source repository, read its README and applicable agent instructions.
-finish with a brief account of where we left off, today's main blockers, and the
-most useful next decision or action to discuss.
+```text
+Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
+```
 
 ## what happened yesterday
 
@@ -185,4 +178,4 @@ most useful next decision or action to discuss.
 ## active projects
 
 - glass - example-repository: an example project that shows the formats
-```
+````

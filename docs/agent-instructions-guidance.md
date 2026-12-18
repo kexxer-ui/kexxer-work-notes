@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.3.1`.
+This is guidance version `1.4.0`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
@@ -80,10 +80,10 @@ and loading mechanism depend on the tool used.
 
 ## Conversation Style
 
-- Respond like a person in a discussion: naturally, directly, and as briefly as
-  possible.
-- Keep conversational replies to one short paragraph or less. Use more space
-  only when explicitly requested or absolutely necessary.
+- Reply like a person in a conversation: short and direct, a few sentences at
+  most.
+- Never write essays or long lists unless asked; the person will ask follow-ups.
+  Use more space only when explicitly requested or absolutely necessary.
 - Give the next useful answer, not every related fact. It is fine to leave out
   nonessential information and let the discussion unfold through follow-up.
 - Include what the person needs to understand the answer or make the immediate
@@ -102,7 +102,7 @@ load it without duplicating the guidance.
 
 [Agent instructions guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/agent-instructions-guidance.md)
 
-Guidance version: 1.3.0
+Guidance version: 1.4.0
 
 ## Start Here
 
@@ -123,8 +123,9 @@ Guidance version: 1.3.0
 
 ## Rules
 
-- Keep replies natural and as short as possible: one short paragraph or less,
-  unless more is requested or absolutely necessary.
+- Reply like a person in a conversation: short and direct, a few sentences at
+  most. Never write essays or long lists unless asked; the user will ask
+  follow-ups.
 - Give the next useful point; leave nonessential details for follow-up and
   briefly offer other topics when useful. Keep the answer accurate.
 - Before suggesting or creating a feature branch for a plan, follow the
