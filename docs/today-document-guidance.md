@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.4.0`.
+This is guidance version `1.5.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -39,8 +39,16 @@ work stands without reading every project.
   it is older or missing, read the current guidance and bring the document into
   compliance before updating its recorded version. Do not update the version
   merely because newer guidance exists.
-- Add `date: YYYY-MM-DD (weekday)` below the version, recording the day the
-  document is for.
+- Add `Kexxer Work Notes version: <version>` below the guidance version,
+  recording the `version` in the `kexxer-work-notes` repository's `package.json`
+  that the work-notes repository was last reviewed against. When the current
+  version differs, review every guidance document whose version changed, list
+  the documents that record an older `Guidance version` (today, roadmap, plan,
+  work notes, and agent instructions in each repository), bring them into
+  compliance or ask when a change needs a decision, and only then update the
+  recorded version. Any change to the guidance must bump that version.
+- Add `date: YYYY-MM-DD (weekday)` below the Kexxer Work Notes version,
+  recording the day the document is for.
 - Follow the date with these `##` sections, in this order: `starting prompt`,
   `what happened yesterday`, `stand-up topics` (optional), `stand-up notes`
   (optional), `today relevant facts` (optional), `done today`,
@@ -74,8 +82,10 @@ work stands without reading every project.
   directory and time zone. The prompt tells the agent to load current guidance
   and active project records, follow the conversation style in the agent
   instructions, refresh an older daily overview, preserve same-day entries, read
-  source repository instructions before project work, and finish with a brief
-  recap, blockers, and the next useful decision or action to discuss.
+  source repository instructions before project work, check whether the Kexxer
+  Work Notes version changed and review the documents that are behind, and
+  finish with a brief recap, blockers, and the next useful decision or action to
+  discuss.
 - `what happened yesterday` summarizes the work notes' entries for yesterday
   across all active projects, one item per outcome. It feeds the stand-up.
 - `stand-up topics` lists what to raise at today's stand-up, such as a question
@@ -132,14 +142,16 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.4.0
+Guidance version: 1.5.0
+
+Kexxer Work Notes version: 0.15.1
 
 date: 2026-11-11 (wednesday)
 
 ## starting prompt
 
 ```text
-Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
+Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Compare the Kexxer Work Notes version recorded in `today.md` with the `version` in the `kexxer-work-notes` repository's `package.json`. If it changed, compare each guidance document's current version with the `Guidance version` recorded in every document that follows it (today, roadmap, plan, work notes, and the agent instructions in each repository), list those that are behind, bring them into compliance or ask me when a change needs a decision, then record the new version. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
 ```
 
 ## what happened yesterday

@@ -3,12 +3,15 @@
 This document is the primary, authoritative definition of the roadmap format.
 Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.7.0`.
+This is guidance version `1.8.0`.
 
 A roadmap is a map of a project's purpose, phases, and intended outcomes. Every
 project starts with one, which may be minimal at first, and a project may have
 several plans. Plans provide execution details; work notes preserve handoffs and
 history.
+
+A roadmap is a working document and changes constantly. Expect to revise its
+phases, outcomes, and plan order after any step, as the work teaches something.
 
 ## Location and Lifecycle
 
@@ -66,9 +69,10 @@ history.
 - Link to supporting plans or work notes when useful. Keep detailed execution
   checklists in one place rather than maintaining duplicate task lists.
 - When supporting plans exist, add a `Plans:` list below the repository details
-  linking each plan in index order. Include each index and a short description
-  in the link text. Start with `<codename>--plan--01.md` even for a single plan.
-  See
+  linking each plan in work order, which is the only place the order is kept.
+  The indexes, being creation order, may appear out of sequence. Include each
+  index and a short description in the link text. Start with
+  `<codename>--plan--01.md` even for a single plan. See
   [plan indexes and stages](plan-document-guidance.md#plan-indexes-and-stages).
 - Number roadmap phases independently of plans. A phase can draw on several
   plans, and a plan can cover work across phases.
@@ -85,7 +89,7 @@ history.
 
 [Roadmap guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/roadmaps-document-guidance.md)
 
-Guidance version: 1.7.0
+Guidance version: 1.8.0
 
 Codename: Glass
 
@@ -124,7 +128,7 @@ A new project may start with only its details and overview:
 
 [Roadmap guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/roadmaps-document-guidance.md)
 
-Guidance version: 1.7.0
+Guidance version: 1.8.0
 
 Codename: Glass
 

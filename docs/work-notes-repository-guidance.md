@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of work-notes repository
 organization and project lifecycle. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.6.0`.
+This is guidance version `1.7.0`.
 
 A project is a piece of work being deliberately pursued toward an outcome. Its
 folder gives it an identity and keeps its working documents together. A project
@@ -93,7 +93,7 @@ filename or configuration supported by the tools used in the workspace.
   names and documents; do not add per-project metadata files.
 
 ```yaml
-repository-guidance-version: 1.6.0
+repository-guidance-version: 1.7.0
 ```
 
 ## Formatting Check
@@ -149,8 +149,8 @@ repository-guidance-version: 1.6.0
 
 - Plans follow the [plan guidance](plan-document-guidance.md). Use
   `<codename>--plan--01.md` for the first plan, even when it stands alone.
-  Continue with `--plan--02.md`, `--plan--03.md`, and so on. The roadmap lists
-  the indexed plans and describes their scopes.
+  Continue with `--plan--02.md`, `--plan--03.md`, and so on in creation order.
+  The roadmap lists the plans in work order and describes their scopes.
 - Start each project with one `<codename>--roadmap.md` following the
   [roadmap guidance](roadmaps-document-guidance.md). It may be minimal, with
   only project details and an overview, until phases are planned. It shows

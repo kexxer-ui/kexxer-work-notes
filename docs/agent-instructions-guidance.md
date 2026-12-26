@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.4.0`.
+This is guidance version `1.5.0`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
@@ -72,6 +72,9 @@ and loading mechanism depend on the tool used.
 - Direct agents to the plan's
   [branch naming guidance](plan-document-guidance.md#branch-naming) before they
   suggest or create a feature branch for a plan.
+- Include a rule that the agent never commits, pushes, or deletes files, and
+  asks before commands that change git state; see
+  [permissions and safety](#permissions-and-safety).
 - Consider a rule that the owner bumps release versions, not the agent. An agent
   tends to raise the version once per request, but a version belongs to a
   commit, and one commit often spans several requests.
@@ -91,6 +94,33 @@ and loading mechanism depend on the tool used.
 - When useful, add a short offer, such as "I also have information about x, y,
   and z if you'd like to discuss them."
 
+## Permissions and Safety
+
+An instruction file is a request, not enforcement. A tool that does not load the
+file, or that ignores it, can still commit and push. Protect the repository in
+three layers, and do not rely on the first alone.
+
+- **Instructions.** Put the rules in the shared instructions file so every tool
+  and provider reads the same ones. Link here rather than restating the reasons.
+- **Tool permissions.** Configure each tool's own permission settings to match,
+  in the owner's user-level configuration, and check them when adopting a new
+  tool. Sort commands into three sets:
+  - Deny, because they are hard to undo or belong to the owner: `git commit`,
+    `push`, `reset`, `clean`, and `rebase`; deleting files (`rm`, `rmdir`,
+    `unlink`, `shred`, `find -delete`); and `sudo`.
+  - Ask first, because they change git state or overwrite work: `git add`,
+    `restore`, `checkout`, `stash`, `merge`, `cherry-pick`, `revert`, `pull`,
+    deleting a branch or tag, and `mv`.
+  - Allow, because they only read or format: reading files, `git status`,
+    `diff`, and `log`, and the formatting check.
+- **Git itself.** A `pre-push` hook that refuses unless the owner overrides it,
+  and branch protection on the remote, stop any tool or person, because they do
+  not depend on the tool reading anything.
+- When a tool first joins a workspace, check that it loaded the instructions
+  file and that its permissions match these sets before it edits anything.
+- Name the permission mechanism for each tool in the owner's own notes; the
+  [tool options](#tool-options) below link to each product's documentation.
+
 ## Starting Structure
 
 Use this shared body in the chosen agent instructions file. The structure does
@@ -102,7 +132,7 @@ load it without duplicating the guidance.
 
 [Agent instructions guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/agent-instructions-guidance.md)
 
-Guidance version: 1.4.0
+Guidance version: 1.5.0
 
 ## Start Here
 
@@ -131,6 +161,20 @@ Guidance version: 1.4.0
 - Before suggesting or creating a feature branch for a plan, follow the
   [branch naming guidance](../kexxer-work-notes/docs/plan-document-guidance.md#branch-naming).
 - Do not bump versions; the owner does, once per commit.
+- Never run `git commit`, `push`, `reset`, `clean`, or `rebase`; never delete
+  files (`rm`, `rmdir`, `unlink`, `shred`, `find -delete`); never use `sudo`.
+  The owner does these. If a denied command blocks the work, say so; do not
+  reach the same result another way.
+- Ask first before `git add`, `restore`, `checkout`, `stash`, `merge`,
+  `cherry-pick`, `revert`, `pull`, deleting a branch or tag, `mv`, or any other
+  command that changes git state or overwrites work.
+- Without asking, you may read files, run `git status`, `diff`, and `log`, and
+  run the formatting check.
+- The owner runs all deploys. Never run a deploy script or ask for server access
+  details.
+- See
+  [permissions and safety](../kexxer-work-notes/docs/agent-instructions-guidance.md#permissions-and-safety)
+  for the reasons and for enforcing these rules in each tool.
 - Do not edit anything under `projects/completed/`.
 ```
 

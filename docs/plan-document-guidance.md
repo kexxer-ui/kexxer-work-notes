@@ -3,12 +3,16 @@
 This document is the primary, authoritative definition of the plan format. Its
 parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.10.0`.
+This is guidance version `1.11.0`.
 
 A plan holds the execution details for focused work within a project. A project
 may have multiple plans and starts with a
 [roadmap](roadmaps-document-guidance.md). Work notes preserve handoffs and
 history.
+
+Plans are working documents and change constantly. A plan can split, merge, or
+be cancelled after any step, and the order of the plans changes with it. Expect
+this: record what was learned, adjust the plans and the roadmap, and carry on.
 
 ## Location and Lifecycle
 
@@ -18,11 +22,11 @@ history.
   `projects/active/YYYY-MM-DD--<codename>--<repo-dir>/`.
 - Name the first plan `<codename>--plan--01.md`, even if the project has only
   one plan. Use the project's lowercase, hyphenated codename.
-- Give each additional plan the next index in the project, such as
+- Give each additional plan the next unused index in the project, such as
   `glass--plan--02.md` and `glass--plan--03.md`. Use at least two digits. The
-  indexes follow the order of the work: plan 02 is done after plan 01 and before
-  plan 03. See [plan indexes and stages](#plan-indexes-and-stages) for when an
-  index may change.
+  index is the order of creation and nothing more: it says nothing about the
+  order of the work, which the roadmap's `Plans:` list holds. See
+  [plan indexes and stages](#plan-indexes-and-stages).
 - Do not create separate repository-based plan folders or plan lifecycle
   directories. Completed plans stay with the project while other work continues.
 - Before completing a plan, resolve remaining TODO items explicitly. Preserve
@@ -42,28 +46,29 @@ documentation and testing.
 The roadmap describes outcomes in phases. A plan can span several phases, and
 several plans can support one phase.
 
-Plan indexes follow the order of the work, so they can change until work starts
-on a plan:
+A plan's index identifies it; it does not order it:
 
-- A plan has started once it has a feature branch, a completed TODO, a
-  deployment, or a work-note entry that cites its index. A started plan keeps
-  its index for life, and no index is ever reused.
-- An unstarted plan may be renumbered to keep the indexes in work order, such as
-  when a plan is split or reordered.
-- To split a plan, give the new plan the index right after the plan it came from
-  and shift only the unstarted plans after it. Move the unfinished TODOs to the
-  new plan. Cancel each moved TODO in the original, with a pointer to the new
-  plan, so its id stays used. A started plan may be split: it keeps its index
-  and its Done items, and only its unfinished TODOs move to the new plan.
-- When an index changes, rename the file, the `#` title, the roadmap's `Plans:`
-  list, and every link and citation, and rename the Confluence page title. Check
-  incoming links from other projects. Preserve historical records, such as
-  work-note entries and daily archives, as written.
+- The index is assigned once, as the next unused number, and never changes. It
+  is never reused, whether or not the plan has started or was cancelled.
+- The order of the work lives in the roadmap's `Plans:` list. Reorder that list
+  whenever the work changes; no plan is renamed or renumbered.
+- A plan may be created, split, merged, or cancelled at any time. A new plan
+  gets the next unused index, so its index can be higher than plans that come
+  after it in the roadmap.
+- To split a plan, create the new plan with the next unused index. Move the
+  unfinished TODOs to it. Cancel each moved TODO in the original, with a pointer
+  to the new plan, so its id stays used. The original keeps its index and its
+  Done items.
+- To merge plans, move the unfinished TODOs into one of them and cancel the
+  others' TODOs the same way. Keep the emptied plan, marked completed or
+  cancelled, so its index and citations stay valid.
+- Rewording a plan's `#` title is allowed. If its scope changes enough that the
+  old title would mislead, create a new plan instead.
 - TODO ids never change within a plan. A moved TODO gets a fresh id in the new
   plan, as the [TODO ids](#todo-ids) rules describe for a split.
 
-When adopting indexes, keep existing plan numbers where available. Assign the
-remaining indexes in roadmap list order, and preserve TODO ids.
+When adopting indexes, keep existing plan numbers where available, and list the
+plans in the roadmap in work order. Preserve TODO ids.
 
 ## Branch Naming
 
@@ -157,7 +162,7 @@ remaining indexes in roadmap list order, and preserve TODO ids.
 
 [Plan guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/plan-document-guidance.md)
 
-Guidance version: 1.8.0
+Guidance version: 1.11.0
 
 Codename: Glass
 

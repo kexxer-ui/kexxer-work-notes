@@ -84,10 +84,10 @@ work-notes repository.
   bullets. Each TODO item has a stable three-digit id that follows it to Done or
   Cancelled.
 - Start with `<codename>--plan--01.md` even for one plan. Use `--plan--02.md`
-  and higher indexes for later stages or parallel work. Cite a TODO as
-  `glass 02 004` for Plan 02, item 004. See
-  [Branch Naming](docs/plan-document-guidance.md#branch-naming) for the matching
-  feature branch.
+  and higher indexes, in creation order, for later stages or parallel work; the
+  roadmap holds the work order. Cite a TODO as `glass 02 004` for Plan 02,
+  item 004. See [Branch Naming](docs/plan-document-guidance.md#branch-naming)
+  for the matching feature branch.
 
 ### Roadmaps Document Guidance
 
