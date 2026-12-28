@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.5.0`.
+This is guidance version `1.6.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -80,7 +80,8 @@ work stands without reading every project.
   capitalization. Use tool-neutral wording such as "the applicable agent
   instructions" rather than a tool-specific filename. Customize the workspace
   directory and time zone. The prompt tells the agent to load current guidance
-  and active project records, follow the conversation style in the agent
+  and active project records, read any coding style guides listed in the
+  workspace agent instructions, follow the conversation style in the agent
   instructions, refresh an older daily overview, preserve same-day entries, read
   source repository instructions before project work, check whether the Kexxer
   Work Notes version changed and review the documents that are behind, and
@@ -142,7 +143,7 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.5.0
+Guidance version: 1.6.0
 
 Kexxer Work Notes version: 0.15.1
 
@@ -151,7 +152,7 @@ date: 2026-11-11 (wednesday)
 ## starting prompt
 
 ```text
-Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Compare the Kexxer Work Notes version recorded in `today.md` with the `version` in the `kexxer-work-notes` repository's `package.json`. If it changed, compare each guidance document's current version with the `Guidance version` recorded in every document that follows it (today, roadmap, plan, work notes, and the agent instructions in each repository), list those that are behind, bring them into compliance or ask me when a change needs a decision, then record the new version. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
+Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Read the coding style guides listed in the workspace agent instructions and apply each within its stated scope. Compare the Kexxer Work Notes version recorded in `today.md` with the `version` in the `kexxer-work-notes` repository's `package.json`. If it changed, compare each guidance document's current version with the `Guidance version` recorded in every document that follows it (today, roadmap, plan, work notes, and the agent instructions in each repository), list those that are behind, bring them into compliance or ask me when a change needs a decision, then record the new version. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
 ```
 
 ## what happened yesterday

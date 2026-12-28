@@ -4,7 +4,7 @@ This document is the primary, authoritative definition of the agent instructions
 file for a work-notes repository. Its parent document is the
 [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.5.0`.
+This is guidance version `1.6.0`.
 
 An agent instructions file is a short document at the root of a work-notes
 repository that orients an AI session at its start. It points to where the
@@ -48,7 +48,7 @@ and loading mechanism depend on the tool used.
   compliance before updating its recorded version. Do not update the version
   merely because newer guidance exists.
 - Follow the version with these `##` sections, in this order: `Start Here`,
-  `Where Things Live`, and optionally `Rules`.
+  `Where Things Live`, then optionally `Coding Style` and `Rules`.
 - `Start Here` tells the agent what to read first. When the repository keeps a
   [today document](today-document-guidance.md), name it, and say what it holds.
 - `Where Things Live` lists only facts that differ between workspaces: the full
@@ -62,6 +62,10 @@ and loading mechanism depend on the tool used.
   documents there, and that a document with a `Confluence:` link in its header
   has a page while one without it does not. Also tell it that work notes are
   personal and are never mirrored to Confluence.
+- Use `Coding Style` to link the guides for this workspace. State which
+  languages, repositories, or tasks each guide covers. Read the guides at
+  session startup and apply each within its scope. Omit the section when the
+  workspace has no guides.
 - A bug or work tracker is optional. When the owner uses one, link to the
   [work tracking guidance](work-tracking-guidance.md) in `Rules`, so the agent
   settles a work item before it drafts a commit title.
@@ -132,7 +136,7 @@ load it without duplicating the guidance.
 
 [Agent instructions guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/agent-instructions-guidance.md)
 
-Guidance version: 1.5.0
+Guidance version: 1.6.0
 
 ## Start Here
 
@@ -150,6 +154,11 @@ Guidance version: 1.5.0
   a `Confluence:` link has a page; one without it does not. The local file is
   the master. Work notes are personal and are never mirrored. See the
   [Confluence guidance](../kexxer-work-notes/docs/confluence-guidance.md).
+
+## Coding Style
+
+- Read the [JavaScript style guide](../example-repository/docs/style.md) at
+  startup and apply it to JavaScript in `example-repository`.
 
 ## Rules
 
