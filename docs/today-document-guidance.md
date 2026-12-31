@@ -3,7 +3,7 @@
 This document is the primary, authoritative definition of the daily overview
 format. Its parent document is the [`kexxer-work-notes` README](../README.md).
 
-This is guidance version `1.6.0`.
+This is guidance version `1.8.0`.
 
 The today document is a very short overview of one working day, kept at the root
 of the work-notes repository. It is rewritten each morning by an AI agent from
@@ -50,13 +50,13 @@ work stands without reading every project.
 - Add `date: YYYY-MM-DD (weekday)` below the Kexxer Work Notes version,
   recording the day the document is for.
 - Follow the date with these `##` sections, in this order: `starting prompt`,
-  `what happened yesterday`, `stand-up topics` (optional), `stand-up notes`
-  (optional), `today relevant facts` (optional), `done today`,
+  `hot topics`, `what happened yesterday`, `stand-up topics` (optional),
+  `stand-up notes` (optional), `today relevant facts` (optional), `done today`,
   `suggestions for today`, `blocked`, `stand-up topics for tomorrow` (optional),
   and `active projects`.
-- Keep every bullet to one short line. Each list section holds 2 to 10 bullets;
-  `done today` is empty in the morning, and the optional sections may be empty
-  or omitted.
+- Keep every bullet to one short line. Each list section holds 2 to 10 bullets
+  except that `hot topics` may hold zero or more; `done today` is empty in the
+  morning, and the optional sections may be empty or omitted.
 - Start each bullet with the project's codename, such as `glass:`, or with
   `no project:` for a task that belongs to no project, such as reviewing the
   sprint. The exceptions are `stand-up notes` and `today relevant facts`.
@@ -75,18 +75,16 @@ work stands without reading every project.
 
 ## Sections
 
-- `starting prompt` holds one copyable prompt for starting a new day's
-  discussion, in a code block on a single line, written with proper
-  capitalization. Use tool-neutral wording such as "the applicable agent
-  instructions" rather than a tool-specific filename. Customize the workspace
-  directory and time zone. The prompt tells the agent to load current guidance
-  and active project records, read any coding style guides listed in the
-  workspace agent instructions, follow the conversation style in the agent
-  instructions, refresh an older daily overview, preserve same-day entries, read
-  source repository instructions before project work, check whether the Kexxer
-  Work Notes version changed and review the documents that are behind, and
-  finish with a brief recap, blockers, and the next useful decision or action to
-  discuss.
+- `starting prompt` uses the single-line text in the starting structure
+  verbatim. Substitute only the directory, time zone, and URL of
+  [Startup Instructions](#startup-instructions). Prefer a local file URL ending
+  in `#startup-instructions` when the guidance is checked out locally. Change
+  the standard here before changing the prompt in a daily overview.
+- `hot topics` tracks new concepts the owner wants to keep in view until they
+  feel comfortable removing them. Give each a short current summary and link its
+  name to the full context or immediate instructions. Use reference links for
+  long URLs. Keep the section even when empty. Only the owner can retire a
+  topic. Completing a task or project does not retire it.
 - `what happened yesterday` summarizes the work notes' entries for yesterday
   across all active projects, one item per outcome. It feeds the stand-up.
 - `stand-up topics` lists what to raise at today's stand-up, such as a question
@@ -111,6 +109,30 @@ work stands without reading every project.
   `codename - repo: what it does`, one line under 80 characters. Derive the
   description from the project roadmap's overview.
 
+## Startup Instructions
+
+1. Read `today.md` and the applicable agent instructions. Follow their
+   conversation style. Keep the discussion brief and let the owner ask for more.
+2. Read the referenced local guidance for the repository, today, roadmaps,
+   plans, work notes and agent instructions. Read the listed coding style guides
+   and apply each within its scope. Before working on any source repository,
+   read its README and applicable agent instructions.
+3. Compare the recorded Kexxer Work Notes version with the local package
+   version. Follow [Document Shape](#document-shape) for the guidance review
+   before recording a changed version.
+4. Read each active project's roadmap, plan facts, remaining actions and recent
+   work notes. Open every hot topic's linked document, including on same-day
+   starts. If a link is unavailable, keep the topic and flag the missing
+   context.
+5. Follow [Morning Refresh](#morning-refresh) in the specified time zone. Keep
+   hot topic summaries current on every start. Preserve the owner's choices and
+   leave unresolved questions open.
+6. Briefly recap where work stopped, today's main blockers and the most useful
+   next decision or action to discuss.
+7. End the reply by listing every current hot topic with its brief summary so
+   the owner can decide which to keep. If the list is empty, end by saying there
+   are no current hot topics.
+
 ## Morning Refresh
 
 - Use the workspace's local date and time zone. If `today.md` already covers
@@ -121,7 +143,9 @@ work stands without reading every project.
   this is the last workday.
 - Set the `date` field to today.
 - Restart the ids at `001` for the new day; the archive keeps yesterday's.
-- Retain `starting prompt`, updating it only when startup instructions change.
+- Retain the standard `starting prompt`. Carry forward all hot topics and their
+  links until the owner removes them or asks for removal. Update summaries as
+  decisions change. Keep these topics separate from daily tasks.
 - Replace `what happened yesterday` from the work notes' entries for the date
   the archived file covers. Clear `stand-up notes`, which the archive keeps.
 - Move the bullets of `stand-up topics for tomorrow` into `stand-up topics`,
@@ -143,7 +167,7 @@ work stands without reading every project.
 
 [Today guidance](https://github.com/kexxer-ui/kexxer-work-notes/blob/main/docs/today-document-guidance.md)
 
-Guidance version: 1.6.0
+Guidance version: 1.8.0
 
 Kexxer Work Notes version: 0.15.1
 
@@ -152,8 +176,14 @@ date: 2026-11-11 (wednesday)
 ## starting prompt
 
 ```text
-Start in `<work-notes-directory>` and prepare for today's discussion. Read `today.md`, the applicable agent instructions, and the current local Kexxer guidance they reference, including the today, repository, roadmap, plan, and work-note guidance. Read the coding style guides listed in the workspace agent instructions and apply each within its stated scope. Compare the Kexxer Work Notes version recorded in `today.md` with the `version` in the `kexxer-work-notes` repository's `package.json`. If it changed, compare each guidance document's current version with the `Guidance version` recorded in every document that follows it (today, roadmap, plan, work notes, and the agent instructions in each repository), list those that are behind, bring them into compliance or ask me when a change needs a decision, then record the new version. Follow the conversation style in the agent instructions: reply like a person, briefly, and I'll ask for more. Review each active project's roadmap, plan facts and remaining actions, and recent work notes. Use today's date in `<time-zone>`; if `today.md` covers an earlier day, archive it unchanged and refresh it according to the guidance, retaining this starting prompt. If it already covers today, preserve today's entries and reconcile only outdated information. Before working on a source repository, read its README and applicable agent instructions. Finish with a brief account of where we left off, today's main blockers, and the most useful next decision or action to discuss.
+Start in `<work-notes-directory>`. Follow the full startup instructions at <startup-url> using <time-zone>. Read each hot topic’s URL in `today.md` before our discussion.
 ```
+
+## hot topics
+
+- glass: [shared sign-in] lets each application assign its own permissions
+
+[shared sign-in]: https://example.org/docs/shared-sign-in
 
 ## what happened yesterday
 
